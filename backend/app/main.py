@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException, Depends, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from pathlib import Path
 import sqlite3, hashlib, os, datetime, subprocess, sys, shutil, csv, json, uuid, hmac, secrets, time, contextvars
@@ -18,7 +19,7 @@ PUBLIC={'/api/health','/api/users','/api/login'}
 CUR=contextvars.ContextVar('cur_user',default=None)
 
 async def auth(request:Request):
- if request.method=='OPTIONS' or request.url.path in PUBLIC: return
+ if request.method=='OPTIONS' or request.url.path in PUBLIC or not request.url.path.startswith('/api/'): return
  u=verify_token(request.headers.get('x-token',''))
  if not u: raise HTTPException(401,'Please sign in')
  CUR.set(u)
@@ -455,3 +456,34 @@ def fs_mkdir(data:MkdirIn):
  try: target.mkdir()
  except OSError as e: raise HTTPException(400,f'Could not create folder: {e.strerror or e}')
  return {'ok':True,'path':str(target)}
+
+# ---------- Serve the React frontend from the same deployment ----------
+# Expected build output: <project-root>/frontend/dist
+FRONTEND_DIST = Path(__file__).resolve().parents[2] / 'frontend' / 'dist'
+FRONTEND_INDEX = FRONTEND_DIST / 'index.html'
+
+@app.get('/{full_path:path}', include_in_schema=False)
+def serve_frontend(full_path: str):
+    # Keep unknown API URLs as API 404 responses; never return the React page for them.
+    if full_path == 'api' or full_path.startswith('api/'):
+        raise HTTPException(status_code=404, detail='API endpoint not found')
+
+    if not FRONTEND_INDEX.is_file():
+        raise HTTPException(
+            status_code=503,
+            detail='Frontend build not found. Run npm run build in the frontend folder.'
+        )
+
+    root = FRONTEND_DIST.resolve()
+    requested = (FRONTEND_DIST / full_path).resolve()
+
+    # Prevent path traversal outside the built frontend directory.
+    try:
+        requested.relative_to(root)
+    except ValueError:
+        raise HTTPException(status_code=404, detail='Not found')
+
+    # Serve built assets (JS, CSS, images, etc.). For React routes, return index.html.
+    if requested.is_file():
+        return FileResponse(requested)
+    return FileResponse(FRONTEND_INDEX)
