@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {LayoutDashboard,Files,CalendarPlus,Clock,Star,FolderOpen,ScanSearch,Settings,Search,RefreshCw,Plus,FileText,Image as ImageIcon,Table,Heart,ExternalLink,Folder,Copy,Download,Sun,Moon,Presentation,Database,X,Trash2,Sparkles,Undo2,ChevronLeft,ChevronRight,FolderPlus,ArrowUp,HardDrive,Check,LogOut,ChevronDown,Lock,UserPlus,User,Users as Users2} from 'lucide-react';
 import './style.css';
 
-const API='http://127.0.0.1:8000/api';
+const API='/api';
 type FileItem={id:number,name:string,path:string,ext:string,size:number,category:string,modified:number,favorite:number,content:string,opened:number};
 const store=(k:string,v?:string)=>{try{if(v===undefined)return sessionStorage.getItem(k)||'';v?sessionStorage.setItem(k,v):sessionStorage.removeItem(k)}catch{return ''}};
 let TOKEN=store('sc_token') as string;let onAuthFail:()=>void=()=>{};
