@@ -23,9 +23,16 @@ jobs:
         with:
           node-version: 22
 
+      - name: Remove old node_modules
+        run: rm -rf frontend/node_modules
+
       - name: Install dependencies
         working-directory: frontend
         run: npm install
+
+      - name: Fix TypeScript permissions
+        working-directory: frontend
+        run: chmod +x node_modules/.bin/tsc
 
       - name: Build frontend
         working-directory: frontend
