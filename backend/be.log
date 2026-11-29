@@ -1,0 +1,36 @@
+INFO:     Started server process [565]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:34316 - "GET /api/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34316 - "OPTIONS /api/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34316 - "POST /api/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34316 - "OPTIONS /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57772 - "OPTIONS /api/files?q=&limit=25&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57776 - "OPTIONS /api/categories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57790 - "OPTIONS /api/folders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34316 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57772 - "GET /api/files?q=&limit=25&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57776 - "GET /api/folders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57794 - "GET /api/categories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57804 - "POST /api/folders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57804 - "POST /api/scan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57794 - "OPTIONS /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57776 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57776 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34316 - "GET /api/folders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57794 - "GET /api/files?q=&limit=25&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57772 - "GET /api/categories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57772 - "GET /api/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57772 - "POST /api/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57772 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34316 - "GET /api/categories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57794 - "GET /api/files?q=&limit=25&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57776 - "GET /api/folders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57776 - "GET /api/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57776 - "OPTIONS /api/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57794 - "POST /api/login HTTP/1.1" 403 Forbidden
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [565]
